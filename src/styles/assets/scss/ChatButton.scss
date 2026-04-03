@@ -1,0 +1,55 @@
+// === Biến Cơ Bản ===
+$chat-primary: #007bff; // Màu xanh dương thương hiệu
+$chat-hover: #0056b3;   // Màu khi hover
+$button-size: 56px;
+$z-index-chat: 1200;
+$shadow-color: rgba(0, 123, 255, 0.4); // Bóng đổ từ màu chính
+$transition-speed: 0.3s;
+
+// === Định kiểu Nút Chat Nổi ===
+.chat-button {
+  // Vị trí cố định
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  
+  // Kích thước và hình dạng
+  width: $button-size;
+  height: $button-size;
+  border-radius: 50%;
+  
+  // Hiển thị nội dung
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem; // Kích thước icon
+  
+  // Màu sắc và hiệu ứng
+  background: $chat-primary;
+  color: white; // Màu icon
+  cursor: pointer;
+  z-index: $z-index-chat;
+  
+  // Hiệu ứng bóng đổ và chuyển động
+  box-shadow: 0 8px 16px $shadow-color;
+  transition: all $transition-speed ease;
+  
+  // Hiệu ứng khi di chuột qua
+  &:hover {
+    background: $chat-hover;
+    // Nâng nhẹ nút lên
+    transform: translateY(-2px); 
+    box-shadow: 0 12px 20px darken($shadow-color, 10%);
+  }
+
+ 
+  &--active {
+    background: #dc3545; // Màu đỏ khi đang mở (thường dùng cho nút đóng)
+    transform: rotate(360deg); // Xoay nhẹ khi mở/đóng
+    
+    &:hover {
+      background: darken(#dc3545, 10%);
+      transform: translateY(-2px) rotate(360deg);
+    }
+  }
+}

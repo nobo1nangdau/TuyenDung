@@ -1,0 +1,210 @@
+// Định nghĩa biến màu sắc
+$primary-color: #0d99ff; // Xanh dương
+$secondary-bg: #f5f7fa; // Nền nhẹ
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$salary-color: #10b981; // Xanh lá cho Lương
+
+.job-list-page {
+    background-color: #fff;
+    padding-bottom: 4rem;
+    
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    // --- 1. Hero/Banner Section ---
+    &__hero {
+        background-color: $secondary-bg; 
+        background-image: linear-gradient(135deg, #e0f2ff 0%, #ffffff 100%);
+        padding: 4rem 0 3rem; 
+        text-align: center;
+        border-bottom: 1px solid $border-color;
+    }
+    
+    &__title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: $text-color;
+        margin-bottom: 0.5rem;
+        
+        span {
+            color: $primary-color;
+        }
+        
+        @media (max-width: 768px) {
+            font-size: 2rem;
+        }
+    }
+    
+    &__subtitle {
+        font-size: 1.1rem;
+        color: $light-text-color;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    // --- 2. Main Content Grid ---
+    &__main-content {
+        padding-top: 3rem;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+        
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    &__empty {
+        text-align: center;
+        font-size: 1.2rem;
+        color: $light-text-color;
+        padding: 4rem 0;
+        border: 1px dashed $border-color;
+        margin-top: 2rem;
+        border-radius: 8px;
+    }
+
+    // --- 3. Job Card (Item) ---
+    .job-card {
+        background-color: #fff;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid $border-color;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+
+        &:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+            border-color: $primary-color;
+        }
+
+        &__header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        &__logo {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid $border-color;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        &__titles {
+            flex-grow: 1;
+        }
+
+        &__title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: $text-color;
+            margin: 0;
+            // Cắt bớt nếu quá dài
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        &__company-name {
+            font-size: 0.95rem;
+            color: $light-text-color;
+            margin: 0;
+        }
+        
+        // Info Bar (Lương & Thành phố)
+        &__info-bar {
+            display: flex;
+            gap: 15px;
+            padding: 0.75rem 0;
+            border-top: 1px solid $secondary-bg;
+            border-bottom: 1px solid $secondary-bg;
+            margin-bottom: 1rem;
+        }
+        
+        &__info-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            
+            i {
+                margin-right: 5px;
+                font-size: 0.9rem;
+            }
+            
+            &--salary {
+                color: $salary-color;
+            }
+            &--city {
+                color: $primary-color;
+            }
+        }
+
+        // Tags
+        &__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        &__tag {
+            background-color: $secondary-bg;
+            color: $light-text-color;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            
+            &--more {
+                background-color: #ccc;
+                color: $text-color;
+            }
+        }
+        
+        // Footer (Ngày đăng & Nút)
+        &__footer {
+            margin-top: auto; // Đẩy footer xuống dưới cùng
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed $border-color;
+            padding-top: 1rem;
+        }
+        
+        &__date {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+        
+        &__apply-btn {
+            background-color: $primary-color;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            
+            &:hover {
+                background-color: darken($primary-color, 10%);
+            }
+        }
+    }
+}

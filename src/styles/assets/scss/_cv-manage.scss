@@ -1,0 +1,163 @@
+// Biến màu sắc
+$primary-color: #0d99ff; // Xanh dương chủ đạo
+$secondary-bg: #f5f7fa; // Nền nhẹ
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$success-color: #10b981; // Xanh lá (Đã xem/View)
+$warning-color: #f59e0b; // Vàng (Chưa xem)
+$danger-color: #ef4444; // Đỏ (Delete)
+
+.cv-manage {
+    padding: 2rem 1rem;
+    
+    &__title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $text-color;
+        margin-bottom: 2rem;
+        padding-bottom: 10px;
+        border-bottom: 3px solid $primary-color;
+        display: inline-block;
+    }
+
+    &__table {
+        width: 100%;
+        border-collapse: separate; // Cho phép border-radius trên tr
+        border-spacing: 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden; // Đảm bảo border-radius hoạt động
+        
+        // --- Table Header ---
+        thead {
+            tr {
+                background-color: $primary-color;
+                color: #fff;
+            }
+
+            th {
+                padding: 1rem;
+                text-align: left;
+                font-weight: 600;
+                font-size: 0.95rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                // Bổ sung style cho góc bo tròn
+                &:first-child { border-top-left-radius: 8px; }
+                &:last-child { border-top-right-radius: 8px; }
+            }
+        }
+        
+        // --- Table Body ---
+        tbody {
+            tr {
+                border-bottom: 1px solid $border-color;
+                transition: background-color 0.3s ease;
+                
+                // Zebra Striping (Màu xen kẽ)
+                &:nth-child(even) {
+                    background-color: $secondary-bg; 
+                }
+                
+                &:hover {
+                    background-color: lighten($primary-color, 35%); // Highlight khi hover
+                }
+                
+                // Loại bỏ border cho hàng cuối cùng
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+            
+            td {
+                padding: 1rem;
+                color: $text-color;
+                vertical-align: middle;
+                font-size: 0.95rem;
+                
+                // Căn giữa cột Hành động
+                &:last-child {
+                    text-align: center;
+                    white-space: nowrap; // Không xuống dòng các nút
+                }
+                
+                // Cột Tên Job nổi bật
+                &:first-child {
+                    font-weight: 600;
+                    color: $primary-color;
+                }
+            }
+        }
+    }
+    
+    // --- Trạng thái CV (Status Tag) ---
+    .status-tag {
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        display: inline-block;
+        white-space: nowrap;
+
+        &--read {
+            background-color: lighten($success-color, 35%);
+            color: darken($success-color, 10%);
+        }
+        &--unread {
+            background-color: lighten($warning-color, 35%);
+            color: darken($warning-color, 10%);
+        }
+    }
+    
+    // --- Buttons ---
+    &__btn {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        margin: 0 5px;
+        font-size: 0.85rem;
+        
+        &:active {
+            transform: translateY(1px);
+        }
+
+        &--view {
+            background-color: $primary-color;
+            color: #fff;
+            &:hover {
+                background-color: darken($primary-color, 8%);
+            }
+        }
+        
+        &--delete {
+            background-color: $danger-color;
+            color: #fff;
+            &:hover {
+                background-color: darken($danger-color, 8%);
+            }
+        }
+    }
+}
+
+// --- Responsive cho thiết bị nhỏ ---
+@media (max-width: 992px) {
+    .cv-manage {
+        overflow-x: auto; // Cho phép cuộn ngang
+        
+        &__table {
+            display: block;
+            width: 100%;
+            min-width: 800px; // Đặt chiều rộng tối thiểu để bảng không bị vỡ
+        }
+        
+        &__btn {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+    }
+}

@@ -1,0 +1,173 @@
+// === Biến Cơ Bản (Dùng lại) ===
+$primary-color: #1abc9c;        // Màu Xanh Ngọc (Teal)
+$primary-color-dark: #16a085;   
+$secondary-color: #34495e;      // Màu chữ đậm
+$background-chat-area: #ecf0f1; // Nền khu vực chat
+$border-color-light: #dfe6e9;   // Màu viền nhẹ
+$text-color: #2c3e50;
+$text-muted: #7f8c8d;
+
+// Màu sắc Phân biệt Sender (Admin vs User)
+$admin-bubble-bg: #e8f8f5;     // Xanh mint nhạt cho Admin (công ty)
+$user-bubble-bg: #fff;         // Trắng cho User (ứng viên)
+
+// Cấu hình chung cho Chat Area
+$chat-height: 500px;
+$chat-padding: 20px;
+$bubble-radius: 16px;
+
+// Mixin cho nút cơ bản (đã định nghĩa ở file khác, giả sử import)
+@mixin button-base {
+  padding: 10px 14px; 
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+
+// === Khối: chat-detail-page ===
+.chat-detail-page {
+  padding: 30px;
+  background-color: #fff;
+  min-height: 80vh;
+
+  &__header-container {
+    margin-bottom: 20px;
+  }
+
+  &__back-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    
+    &:hover {
+      color: $primary-color-dark;
+      text-decoration: underline;
+    }
+  }
+
+  &__title {
+    font-size: 1.8rem;
+    color: $secondary-color;
+    margin-top: 0;
+  }
+
+  &__username {
+    font-weight: 700;
+    color: $primary-color-dark;
+  }
+}
+
+// === Khối: chat-area (Khung chat chính) ===
+.chat-area {
+  border: 1px solid $border-color-light;
+  border-radius: 8px;
+  padding: $chat-padding;
+  height: $chat-height; // Chiều cao cố định
+  overflow-y: auto;
+  background: $background-chat-area; // Nền nhẹ
+  margin-bottom: 15px;
+
+  // Tùy chỉnh scrollbar (nếu cần)
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #bdc3c7;
+    border-radius: 3px;
+  }
+}
+
+// === Cấu trúc Tin nhắn ===
+.message-row {
+  display: flex;
+  margin-bottom: 12px;
+  
+  // Tin nhắn của Admin (Công ty)
+  &--admin {
+    justify-content: flex-end;
+  }
+  // Tin nhắn của User (Ứng viên)
+  &--user {
+    justify-content: flex-start;
+  }
+}
+
+.message-bubble {
+  max-width: 70%; // Giới hạn chiều rộng
+  padding: 10px 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+
+  &__content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  
+  &__timestamp {
+    font-size: 0.7rem;
+    color: $text-muted;
+    margin-top: 5px;
+    text-align: right;
+  }
+  
+  // Style cho Admin (Công ty)
+  .message-row--admin & {
+    background: $admin-bubble-bg;
+    color: $text-color;
+    border-radius: $bubble-radius $bubble-radius 4px $bubble-radius; 
+    
+    .message-bubble__timestamp {
+      color: darken($text-muted, 10%); // Màu timestamp rõ hơn
+    }
+  }
+
+  // Style cho User (Ứng viên)
+  .message-row--user & {
+    background: $user-bubble-bg;
+    color: $text-color;
+    border: 1px solid $border-color-light;
+    border-radius: $bubble-radius $bubble-radius $bubble-radius 4px; 
+  }
+}
+
+
+// === Khu vực Nhập liệu ===
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0; // Padding nhẹ
+  
+  &__input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid $border-color-light;
+    font-size: 1rem;
+
+    &:focus {
+      border-color: $primary-color;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.4);
+    }
+  }
+}
+
+// === Utility Buttons ===
+.btn--send {
+  @include button-base;
+  background: $primary-color;
+  color: #fff;
+
+  &:hover {
+    background: $primary-color-dark;
+  }
+  &:disabled {
+    background: lighten($primary-color, 20%);
+    cursor: not-allowed;
+  }
+}

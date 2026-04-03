@@ -1,0 +1,45 @@
+// File: src/styles/assets/scss/Register.scss
+
+// Vì form đăng ký có nhiều trường hơn, ta chỉ cần đảm bảo
+// form auth__box đủ cao để chứa nội dung và giữ nguyên
+// các style đã định nghĩa trong Login.scss (auth, auth__form, auth__title, ...)
+
+// Màu sắc và biến được định nghĩa chung trong Admin.scss hoặc được kế thừa từ Login.scss
+
+.auth__box {
+  // Tăng chiều rộng tối đa một chút so với Login nếu cần,
+  // nhưng giữ nguyên 450px từ Login thường là đủ để giữ sự tập trung.
+  // max-width: 500px; 
+  
+  padding: 2.5rem;
+  
+  // Nếu màn hình quá nhỏ và form quá dài:
+  @media (max-height: 800px) and (min-width: 500px) {
+      margin: 1.5rem auto;
+      padding: 2rem;
+  }
+}
+
+.auth__form {
+  // Kế thừa style từ Login.scss (flex-direction: column)
+  
+  label {
+      // Đảm bảo khoảng cách giữa các trường đủ rộng rãi
+      margin-top: 1rem; 
+      &:first-of-type {
+          margin-top: 0; // Loại bỏ margin top cho label đầu tiên
+      }
+  }
+
+  input {
+      // Kế thừa style chung, không cần định nghĩa lại
+  }
+
+  .auth__btn {
+      margin-top: 2rem; // Tăng khoảng cách trước nút submit
+  }
+
+  .auth__text {
+      margin-top: 1.5rem;
+  }
+}

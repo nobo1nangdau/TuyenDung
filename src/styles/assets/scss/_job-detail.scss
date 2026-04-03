@@ -1,0 +1,156 @@
+// Biến màu sắc
+$primary-color: #0d99ff; // Xanh dương chủ đạo
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$active-color: #10b981; // Xanh lá (Bật)
+$inactive-color: #f59e0b; // Vàng (Tắt)
+$danger-color: #ef4444; // Đỏ (Tắt Job)
+$secondary-bg: #f8f9fa;
+
+.job-detail {
+    max-width: 850px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: $text-color;
+        margin-bottom: 0.5rem;
+    }
+
+    // --- Header & Status Toggle ---
+    .job-status-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid $border-color;
+    }
+
+    .job-status-info {
+        font-size: 1.1rem;
+        strong {
+            font-weight: 700;
+            color: $text-color;
+            margin-right: 5px;
+        }
+    }
+    
+    // --- Status Tags ---
+    .job-status--active, .job-status--inactive {
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 20px;
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+
+    .job-status--active {
+        background-color: lighten($active-color, 35%);
+        color: darken($active-color, 10%);
+    }
+
+    .job-status--inactive {
+        background-color: lighten($inactive-color, 35%);
+        color: darken($inactive-color, 10%);
+    }
+
+    // --- Buttons ---
+    &__btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        margin-top: 1rem;
+        font-size: 1rem;
+        
+        &--activate {
+            background-color: $active-color;
+            color: #fff;
+            &:hover:not([disabled]) {
+                background-color: darken($active-color, 8%);
+            }
+        }
+        
+        &--deactivate {
+            background-color: $danger-color;
+            color: #fff;
+            &:hover:not([disabled]) {
+                background-color: darken($danger-color, 8%);
+            }
+        }
+        
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    // --- Info Sections ---
+    p {
+        margin-bottom: 10px;
+        color: $light-text-color;
+        
+        strong {
+            color: $text-color;
+            font-weight: 600;
+            margin-right: 5px;
+            display: inline-block;
+            min-width: 100px;
+        }
+    }
+    
+    // --- Tags and Cities ---
+    .tag-list, .city-list {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 5px;
+        
+        span {
+            background-color: lighten($primary-color, 40%);
+            color: darken($primary-color, 10%);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+    }
+
+    // --- Description Section ---
+    .job-description {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid $border-color;
+        
+        h2 {
+            font-size: 1.8rem;
+            color: $primary-color;
+            margin-bottom: 1rem;
+        }
+        
+        .description-content {
+            background-color: $secondary-bg;
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 1.7;
+            white-space: pre-wrap; // Giữ định dạng xuống dòng từ API
+            color: $light-text-color;
+        }
+    }
+}
+
+.loading-state, .error-state {
+    text-align: center;
+    padding: 3rem 0;
+    font-size: 1.2rem;
+    color: $light-text-color;
+}

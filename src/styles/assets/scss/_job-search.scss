@@ -1,0 +1,215 @@
+// Định nghĩa biến màu sắc
+$primary-color: #0d99ff; 
+$secondary-bg: #f5f7fa; 
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$salary-color: #10b981;
+
+.job-search-page {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+    background-color: #fff;
+    
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    &__title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: $text-color;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid $primary-color;
+        display: inline-block;
+        
+        @media (max-width: 768px) {
+            font-size: 1.5rem;
+        }
+    }
+    
+    &__query {
+        font-weight: 400;
+        color: $light-text-color;
+        font-size: 1.6rem;
+        margin-left: 0.5rem;
+        
+        @media (max-width: 768px) {
+            display: block;
+            font-size: 1.1rem;
+            margin-left: 0;
+            margin-top: 5px;
+        }
+    }
+
+    // --- Bố cục Grid cho Kết quả tìm kiếm ---
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+        margin-top: 2rem;
+        
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    // --- Trạng thái không có kết quả ---
+    &__empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        margin-top: 2rem;
+        border: 2px dashed $border-color;
+        border-radius: 12px;
+        background-color: $secondary-bg;
+        
+        i {
+            font-size: 3rem;
+            color: $light-text-color;
+            margin-bottom: 1rem;
+        }
+        p {
+            font-size: 1.1rem;
+            color: $light-text-color;
+            margin-bottom: 0.5rem;
+        }
+    }
+    
+    // --- Job Card (Tái sử dụng từ Job List Page) ---
+    // Để tránh trùng lặp code SCSS, bạn nên import hoặc đặt các định nghĩa
+    // job-card vào một file SCSS chung nếu có thể.
+    // Nếu không, tôi sẽ định nghĩa lại các styles chính sau:
+    .job-card {
+        background-color: #fff;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid $border-color;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+
+        &:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+            border-color: $primary-color;
+        }
+
+        &__header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        &__logo {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid $border-color;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        &__titles {
+            flex-grow: 1;
+        }
+
+        &__title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: $text-color;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        &__company-name {
+            font-size: 0.95rem;
+            color: $light-text-color;
+            margin: 0;
+        }
+        
+        &__info-bar {
+            display: flex;
+            gap: 15px;
+            padding: 0.75rem 0;
+            border-top: 1px solid $secondary-bg;
+            border-bottom: 1px solid $secondary-bg;
+            margin-bottom: 1rem;
+        }
+        
+        &__info-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            
+            i {
+                margin-right: 5px;
+                font-size: 0.9rem;
+            }
+            
+            &--salary {
+                color: $salary-color;
+            }
+            &--city {
+                color: $primary-color;
+            }
+        }
+
+        &__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        &__tag {
+            background-color: $secondary-bg;
+            color: $light-text-color;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            
+            &--more {
+                background-color: #ccc;
+                color: $text-color;
+            }
+        }
+        
+        &__footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed $border-color;
+            padding-top: 1rem;
+        }
+        
+        &__date {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+        
+        &__apply-btn {
+            background-color: $primary-color;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            
+            &:hover {
+                background-color: darken($primary-color, 10%);
+            }
+        }
+    }
+}

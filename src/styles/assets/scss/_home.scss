@@ -1,0 +1,308 @@
+// Định nghĩa biến màu sắc
+$primary-color: #0d99ff; // Xanh dương chủ đạo
+$secondary-bg: #f5f7fa; // Nền nhẹ
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$shadow-light: rgba(0, 0, 0, 0.1);
+$highlight-text-color: #ffffff; 
+
+// Khung ảnh động cho nền Hero
+@keyframes floating-bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.home {
+    padding-bottom: 3rem;
+    
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+    
+    &__section {
+        padding: 4rem 0;
+        text-align: center;
+        &--bg {
+            background-color: $secondary-bg;
+        }
+    }
+
+    &__section-heading {
+        font-size: 2rem;
+        font-weight: 700;
+        color: $text-color;
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    // --- 1. Hero Section (Banner & Tiêu đề) ---
+    &__hero {
+        background: linear-gradient(-45deg, $secondary-bg, lighten($primary-color, 35%), #ffffff);
+        background-size: 300% 300%;
+        animation: floating-bg 15s ease infinite; 
+        padding: 6rem 0 8rem; 
+        text-align: center;
+        position: relative;
+        z-index: 1; 
+        
+        .home__container {
+            padding: 0 1.5rem;
+        }
+    }
+    
+    &__title { 
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: $text-color;
+        margin-bottom: 1rem;
+        text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+        
+        .text-highlight {
+            color: $primary-color;
+        }
+        
+        @media (max-width: 768px) {
+            font-size: 2.5rem;
+        }
+    }
+    
+    &__subtitle {
+        font-size: 1.2rem;
+        color: $light-text-color;
+        animation: fadeIn 1s ease-out 0.5s forwards;
+        opacity: 0;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    // --- 2. Search Bar (Thanh tìm kiếm) ---
+    &__search-bar {
+        display: flex;
+        max-width: 900px;
+        margin: -4rem auto 0; 
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); 
+        overflow: hidden; 
+        z-index: 10;
+        position: relative;
+        transition: box-shadow 0.3s ease;
+        
+        &:hover {
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3); 
+        }
+        
+        @media (max-width: 768px) {
+            flex-direction: column;
+            margin: -4rem 1.5rem 0;
+        }
+        
+        select, input {
+            padding: 1rem 1.5rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            color: $text-color;
+            flex-grow: 1;
+            transition: all 0.3s ease;
+            
+            &:focus {
+                background-color: lighten($primary-color, 47%);
+            }
+        }
+    }
+    
+    &__select-city {
+        width: 200px; 
+        flex-shrink: 0;
+        border-right: 1px solid $border-color;
+        background-color: #fcfcfc;
+        cursor: pointer;
+        
+        @media (max-width: 768px) {
+            width: 100%;
+            border-bottom: 1px solid $border-color;
+            border-right: none;
+        }
+    }
+
+    &__input-keyword {
+        &::placeholder {
+            color: #9ca3af;
+        }
+    }
+
+    &__search-button {
+        padding: 1rem 2rem;
+        background-color: $primary-color;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        flex-shrink: 0; 
+
+        &:hover {
+            background-color: darken($primary-color, 10%);
+        }
+        &:active {
+            transform: scale(0.98);
+        }
+        
+        @media (max-width: 768px) {
+            width: 100%;
+            padding: 1.2rem 2rem;
+        }
+    }
+    
+    // --- 3. Tags Section (Kỹ năng phổ biến) ---
+    &__tags-section {
+        @extend .home__section;
+    }
+
+    &__tags-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 2rem;
+    }
+
+    &__tag {
+        display: inline-block;
+        padding: 0.6rem 1.2rem;
+        background-color: #fff;
+        color: $light-text-color;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid $border-color;
+
+        &:hover {
+            background-color: $primary-color;
+            color: $highlight-text-color;
+            border-color: $primary-color;
+            transform: translateY(-2px) scale(1.02);
+        }
+    }
+    
+    // --- Nút Toggle (Xem tất cả/Thu gọn) ---
+    &__toggle-btn {
+        background: none;
+        border: 1px solid $primary-color;
+        color: $primary-color;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+        
+        &:hover {
+            background-color: $primary-color;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    // --- 4. Companies Section (Công ty nổi bật) ---
+    &__companies-section {
+        @extend .home__section;
+    }
+
+    &__companies-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 25px;
+        margin-bottom: 2rem;
+        
+        @media (max-width: 1024px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        @media (max-width: 768px) {
+            grid-template-columns: repeat(2, 1fr); 
+        }
+        @media (max-width: 500px) {
+            grid-template-columns: 1fr; 
+        }
+    }
+
+    &__company-card {
+        background-color: #fff;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border: 1px solid $border-color;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: left;
+        
+        &:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+            border-color: $primary-color;
+        }
+    }
+    
+    &__company-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    &__company-logo {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        margin-right: 1rem;
+        border-radius: 8px;
+        border: 1px solid $border-color;
+        &-placeholder {
+            @extend .home__company-logo;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #eee;
+            color: $light-text-color;
+            font-size: 0.75rem;
+        }
+    }
+
+    &__company-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: $text-color;
+    }
+
+    &__company-description {
+        font-size: 0.9rem;
+        color: $light-text-color;
+        margin-bottom: 1rem;
+        height: 40px; 
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2; 
+        -webkit-box-orient: vertical;
+    }
+    
+    &__company-job-count {
+        display: inline-block;
+        font-size: 0.85rem;
+        color: $primary-color;
+        font-weight: 600;
+        background-color: lighten($primary-color, 45%);
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+    }
+}

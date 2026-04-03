@@ -1,0 +1,209 @@
+$primary-color: #0d99ff; // Xanh dương chủ đạo
+$secondary-bg: #f5f7fa; // Nền nhẹ
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$shadow-light: rgba(0, 0, 0, 0.1);
+$accent-color: #10b981; // Màu nhấn (Xanh lá)
+$job-count-color: #f59e0b; // Màu Vàng cho số lượng công việc
+
+.company-list-page {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+    background-color: $secondary-bg; // Nền nhẹ cho toàn trang
+    
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    &__title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $text-color;
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 3px solid $primary-color;
+        width: fit-content;
+        margin: 0 auto 3rem;
+        
+        @media (max-width: 768px) {
+            font-size: 1.8rem;
+        }
+    }
+    
+    &__empty {
+        text-align: center;
+        padding: 4rem 0;
+        border: 2px dashed $border-color;
+        border-radius: 8px;
+        color: $light-text-color;
+        font-size: 1.1rem;
+        background-color: #fff;
+    }
+
+    // --- Bố cục Danh sách Tóm tắt ---
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .company-row-item {
+        background-color: #fff;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid $border-color;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            border-color: $primary-color;
+        }
+        
+        @media (max-width: 900px) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        &__logo-info {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            padding-right: 1.5rem; // Khoảng cách giữa thông tin và hành động
+            
+            @media (max-width: 900px) {
+                padding-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+
+        &__logo, &__logo-placeholder {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid $border-color;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            
+            &.company-row-item__logo-placeholder {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: lighten($primary-color, 35%);
+                color: $primary-color;
+                font-size: 1.8rem;
+                font-weight: 700;
+            }
+        }
+        
+        &__name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: $text-color;
+            margin: 0 0 0.25rem 0;
+        }
+
+        &__description {
+            font-size: 0.95rem;
+            color: $light-text-color;
+            margin: 0;
+            max-width: 450px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            
+            @media (max-width: 768px) {
+                white-space: wrap;
+                overflow: visible;
+                text-overflow: unset;
+                -webkit-line-clamp: 2;
+            }
+        }
+        
+        &__tags {
+            display: flex;
+            gap: 15px;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        &__tag {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: $light-text-color;
+            font-weight: 500;
+            
+            i {
+                margin-right: 5px;
+                color: $primary-color;
+            }
+            
+            &--people i {
+                color: $accent-color;
+            }
+        }
+
+        // --- Khu vực Hành động ---
+        &__actions {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            
+            @media (max-width: 900px) {
+                width: 100%;
+                justify-content: space-between;
+                border-top: 1px dashed $border-color;
+                padding-top: 1rem;
+                margin-top: 1rem;
+            }
+        }
+        
+        &__job-count {
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: $job-count-color;
+            background-color: lighten($job-count-color, 30%);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            margin-right: 20px;
+            
+            i {
+                margin-right: 8px;
+            }
+            
+            @media (max-width: 900px) {
+                margin-right: 0;
+            }
+        }
+        
+        &__btn-view {
+            background-color: $primary-color;
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            
+            &:hover {
+                background-color: darken($primary-color, 10%);
+            }
+        }
+    }
+}

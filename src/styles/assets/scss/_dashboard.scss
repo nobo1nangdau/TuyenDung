@@ -1,0 +1,174 @@
+// Biến màu sắc
+$primary-color: #0d99ff; // Xanh dương chủ đạo (Main Action)
+$secondary-bg: #f5f7fa; // Nền nhẹ cho dashboard
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+
+// Màu cho các trạng thái
+$success-color: #10b981; // Xanh lá
+$danger-color: #ef4444; // Đỏ
+$warning-color: #f59e0b; // Vàng
+
+.dashboard {
+    padding: 2rem 1.5rem;
+    background-color: $secondary-bg;
+    min-height: calc(100vh - 60px); // Đảm bảo chiếm hết chiều cao màn hình (trừ header)
+    
+    &__title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: $text-color;
+        margin-bottom: 2rem;
+        text-align: center;
+        border-bottom: 4px solid $primary-color;
+        display: inline-block;
+        padding-bottom: 0.5rem;
+        margin-left: auto;
+        margin-right: auto;
+        width: fit-content;
+    }
+    
+    &__subtitle {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: $primary-color;
+        margin-top: 3rem;
+        margin-bottom: 1.5rem;
+        border-left: 5px solid $primary-color;
+        padding-left: 10px;
+    }
+
+    // --- 1. Thông tin công ty (Company Info) ---
+    &__company {
+        background-color: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 1px solid $border-color;
+        
+        // Logo style (dùng lại tên class từ component nhưng tối ưu hơn)
+        .job-detail-user__company-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid $border-color;
+            padding: 5px;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            vertical-align: middle;
+            display: inline-block;
+        }
+
+        &__info {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            
+            h3 {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: $text-color;
+                margin: 0 0 1rem 0;
+                grid-column: 1 / -1; // Chiếm hết chiều ngang
+            }
+            
+            li {
+                background-color: $secondary-bg;
+                padding: 0.8rem 1rem;
+                border-radius: 6px;
+                font-size: 1rem;
+                color: $light-text-color;
+                
+                strong {
+                    color: $text-color;
+                    font-weight: 600;
+                    margin-right: 5px;
+                }
+            }
+            
+            @media (max-width: 992px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            @media (max-width: 600px) {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+
+    // --- 2. Thẻ Thống kê (Stats Cards) ---
+    &__section {
+        margin-top: 3rem;
+    }
+
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    &__card {
+        background-color: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        border-top: 5px solid $border-color;
+        transition: transform 0.3s ease;
+        
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        // Các biến thể màu sắc
+        &--success {
+            border-top-color: $success-color;
+        }
+        &--danger {
+            border-top-color: $danger-color;
+        }
+        &--warning {
+            border-top-color: $warning-color;
+        }
+        
+        &--success, &--danger, &--warning {
+             // Thay đổi màu nền nhẹ khi hover để highlight
+             &:hover {
+                 background-color: lighten($secondary-bg, 1%);
+             }
+        }
+    }
+
+    &__number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin: 0;
+        color: $text-color;
+        line-height: 1;
+        
+        // Đảm bảo màu số trùng với màu viền (cho các thẻ có màu)
+        .dashboard__card--success & {
+            color: $success-color;
+        }
+        .dashboard__card--danger & {
+            color: $danger-color;
+        }
+        .dashboard__card--warning & {
+            color: $warning-color;
+        }
+    }
+
+    &__label {
+        font-size: 1.1rem;
+        color: $light-text-color;
+        margin-top: 0.5rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+}

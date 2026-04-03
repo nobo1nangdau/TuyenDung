@@ -1,0 +1,128 @@
+// === Import Biến Chung (Dùng lại từ ChatWindow) ===
+$primary-color: #1abc9c;        
+$primary-color-dark: #16a085;   
+$secondary-color: #34495e; 
+$danger-color: #e74c3c;         // Màu đỏ cho hành động xóa
+$danger-hover: #c0392b;
+$border-color-light: #e6eef9;  
+$text-color: #2c3e50;
+$background-light: #f7f9fb;
+$unread-bg: #e8f8f5; 
+$shadow-light: rgba(0,0,0,0.05);
+$text-muted: #7f8c8d; // Màu xám nhạt cho text
+
+
+// === Khối: chat-list-page (Không thay đổi nhiều) ===
+.chat-list-page {
+  padding: 30px;
+  background-color: #fff;
+  min-height: 80vh;
+
+  &__header {
+    font-size: 1.8rem;
+    color: $secondary-color;
+    margin-bottom: 25px;
+    border-bottom: 2px solid $border-color-light;
+    padding-bottom: 10px;
+  }
+
+  &__container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px $shadow-light;
+    overflow: hidden;
+  }
+  
+  // ... (empty-state không thay đổi)
+}
+
+// === Khối: chat-list-item (Tối ưu hóa Flexbox và thêm nút Xóa) ===
+.chat-list-item {
+  // Thay đổi quan trọng: dùng Flexbox để căn chỉnh
+  display: flex;
+  justify-content: space-between; // Đẩy info và delete-btn ra hai đầu
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid $border-color-light;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  // Hiệu ứng hover
+  &:hover {
+    background-color: $background-light;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); // Bóng đổ nhẹ khi hover
+  }
+
+  // Khối bao bọc Icon, Tên và Badge (để căn chỉnh nội dung chính)
+  &__info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+  }
+
+  &__icon {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    color: $primary-color;
+  }
+
+  &__name {
+    font-weight: 500;
+    color: $text-color;
+    margin-right: 10px; // Khoảng cách với badge
+  }
+
+  // Modifier: Trạng thái chưa đọc
+  &--unread {
+    background-color: $unread-bg;
+    border-left: 5px solid $primary-color;
+    font-weight: 600;
+
+    .chat-list-item__name {
+      color: $secondary-color;
+    }
+
+    &:hover {
+      background-color: darken($unread-bg, 3%);
+    }
+  }
+
+  &__badge {
+    background-color: $danger-color; 
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    // Bỏ hiệu ứng pulse nếu không cần thiết, giữ lại sự tối giản
+  }
+  
+  // === Nút Xóa (Mới) ===
+  &__delete-btn {
+    background: transparent;
+    border: none;
+    color: $text-muted; // Màu xám nhẹ ban đầu
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    margin-left: 20px; // Khoảng cách giữa tên và nút
+
+    // Khi di chuột qua nút xóa
+    &:hover {
+      color: $danger-color; // Chuyển sang màu đỏ cảnh báo
+      background-color: lighten($danger-color, 35%); // Nền đỏ rất nhạt
+      transform: scale(1.1);
+    }
+    
+    // Đảm bảo nút xóa không bị ảnh hưởng bởi hover của item cha
+    .chat-list-item:hover & {
+        // Có thể giữ nguyên style hoặc làm nổi bật hơn
+    }
+  }
+}

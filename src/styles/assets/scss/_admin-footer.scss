@@ -1,0 +1,87 @@
+// ===============================
+// Admin Footer Style
+// ===============================
+
+// Màu sắc
+$footer-bg: #374151;           // Nền xám/tối
+$footer-text-color: #d1d5db;   // Màu chữ sáng nhẹ
+$link-color: #0d99ff;
+
+// ===============================
+// Footer
+// ===============================
+
+.admin-footer {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    background-color: $footer-bg;
+    color: $footer-text-color;
+    border-top: 1px solid lighten($footer-bg, 10%);
+    font-size: 0.85rem;
+    margin-top: auto;
+
+    // Ngăn tràn ngang footer
+    overflow-x: hidden;
+
+    &__content {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        // Ngăn mọi thành phần trong tràn ngang
+        overflow-x: hidden;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+
+    // Bản quyền
+    &__copyright {
+        margin: 0;
+        font-weight: 500;
+        opacity: 0.9;
+
+        strong {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            margin-bottom: 6px;
+        }
+    }
+
+    // Khu vực chứa các link
+    &__links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;   // Ngăn text dài gây tràn ngang
+        gap: 8px;
+    }
+
+    // Link
+    &__link {
+        color: $link-color;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: lighten($link-color, 15%);
+            text-decoration: underline;
+        }
+    }
+
+    // Ký tự phân cách
+    &__separator {
+        color: $footer-text-color;
+        opacity: 0.5;
+        user-select: none;
+    }
+}

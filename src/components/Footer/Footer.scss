@@ -1,0 +1,157 @@
+// Biến màu sắc cho Footer
+$footer-bg: #212121; // Màu nền xám đậm/đen nhẹ
+$footer-text-color: #bbb; // Màu chữ nhạt
+$footer-heading-color: #fff; // Màu tiêu đề
+$primary-color: #0d99ff; // Màu chủ đạo (để highlight link)
+$border-color: #333;
+
+.footer {
+  background-color: $footer-bg;
+  color: $footer-text-color;
+  padding-top: 3rem;
+
+  &__container {
+    // Kế thừa container max-width từ Header
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  &__grid {
+    // Sử dụng CSS Grid để chia cột (4 cột)
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid $border-color; // Đường phân cách nhẹ
+  }
+
+  &__column {
+    // Phong cách cho mỗi cột
+    line-height: 1.6;
+  }
+
+  &__logo {
+    // Logo ở footer
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $primary-color;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 15px;
+
+    i {
+        font-size: 1.2rem;
+        color: $footer-text-color;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        
+        &:hover {
+            color: $primary-color; // Highlight icon khi hover
+        }
+    }
+  }
+
+  &__heading {
+    // Tiêu đề của mỗi cột
+    font-size: 1.1rem;
+    color: $footer-heading-color;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    
+    li {
+        margin-bottom: 0.5rem;
+    }
+    
+    a {
+      color: $footer-text-color;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $primary-color; // Highlight link khi hover
+        text-decoration: underline;
+      }
+    }
+  }
+  
+  &__app-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 1rem;
+
+    .app-link {
+        // Mô phỏng nút download
+        background-color: #444;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        text-align: center;
+        font-weight: 500;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background-color 0.3s;
+
+        &:hover {
+            background-color: $primary-color;
+        }
+    }
+  }
+
+  &__bottom {
+    // Thanh bản quyền/địa chỉ dưới cùng
+    background-color: darken($footer-bg, 3%); // Màu tối hơn một chút
+    padding: 1.2rem 0;
+    
+    .footer__container {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap; // Cho phép xuống dòng trên mobile
+        gap: 10px;
+    }
+  }
+
+  &__text {
+    font-size: 0.85rem;
+    color: $footer-text-color;
+    margin: 0;
+  }
+}
+
+// Media Query cho mobile: chuyển Footer thành stack (cột đơn)
+@media (max-width: 768px) {
+    .footer {
+        &__grid {
+            grid-template-columns: 1fr; // Chỉ còn 1 cột
+        }
+        
+        &__bottom .footer__container {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        &__logo {
+            text-align: center;
+        }
+        
+        &__socials {
+            justify-content: center;
+        }
+    }
+}

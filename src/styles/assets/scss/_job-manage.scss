@@ -1,0 +1,255 @@
+// Biến màu sắc
+$primary-color: #0d99ff; // Xanh dương chủ đạo
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$active-color: #10b981; // Xanh lá (Bật)
+$inactive-color: #f59e0b; // Vàng (Tắt)
+$danger-color: #ef4444; // Đỏ (Xóa)
+$secondary-bg: #f8f9fa;
+
+.job-manage {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem 1rem;
+    
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $text-color;
+        margin-bottom: 1.5rem;
+        padding-bottom: 10px;
+        border-bottom: 3px solid $primary-color;
+        display: inline-block;
+    }
+
+    // --- FORM Tạo/Sửa Job ---
+    &__form {
+        background-color: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 3rem;
+        
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 30px;
+        
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+
+        & > div {
+            display: flex;
+            flex-direction: column;
+            
+            // Tags/City và Mô tả chiếm toàn bộ chiều rộng
+            &:nth-child(2), &:nth-child(3), &:nth-child(5) { 
+                grid-column: 1 / -1; 
+            }
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: $text-color;
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            padding: 10px 12px;
+            border: 1px solid $border-color;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            
+            &:focus {
+                outline: none;
+                border-color: $primary-color;
+                box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+            }
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        // --- Checkbox Status ---
+        & > div:last-child {
+            flex-direction: row;
+            align-items: center;
+            
+            label { margin-bottom: 0; }
+            input[type="checkbox"] {
+                margin-right: 10px;
+                width: 16px;
+                height: 16px;
+            }
+        }
+        
+        // --- Submit Button ---
+        & > button[type="submit"] {
+            grid-column: 1 / -1;
+            padding: 12px 25px;
+            background-color: $primary-color;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            
+            &:hover {
+                background-color: darken($primary-color, 8%);
+            }
+        }
+    }
+    
+    // --- Tags/Cities Checkbox Container ---
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px;
+        background-color: $secondary-bg;
+        border-radius: 6px;
+        border: 1px solid $border-color;
+
+        label {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: normal;
+            transition: background-color 0.2s;
+            
+            input[type="checkbox"] {
+                margin-right: 8px;
+                appearance: none;
+                width: 14px;
+                height: 14px;
+                border: 2px solid $light-text-color;
+                border-radius: 3px;
+                position: relative;
+                top: 0;
+                
+                &:checked {
+                    background-color: $primary-color;
+                    border-color: $primary-color;
+                    &::after {
+                        content: '✔';
+                        color: #fff;
+                        font-size: 10px;
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                    }
+                }
+            }
+            
+            &:hover {
+                background-color: lighten($primary-color, 40%);
+            }
+        }
+    }
+    
+    // --- TABLE Quản lý Job ---
+    &__table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+
+        thead {
+            tr {
+                background-color: $text-color;
+                color: #fff;
+                th {
+                    padding: 1rem;
+                    text-align: left;
+                    font-weight: 600;
+                    font-size: 0.9rem;
+                    &:first-child { border-top-left-radius: 8px; }
+                    &:last-child { border-top-right-radius: 8px; }
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                border-bottom: 1px solid $border-color;
+                &:nth-child(even) { background-color: $secondary-bg; }
+                &:hover { background-color: lighten($primary-color, 35%); }
+                &:last-child { border-bottom: none; }
+            }
+            
+            td {
+                padding: 1rem;
+                font-size: 0.9rem;
+                color: $light-text-color;
+                vertical-align: middle;
+                
+                &:first-child { font-weight: 600; color: $primary-color; }
+                &:nth-child(2), &:nth-child(3) { font-style: italic; font-size: 0.85rem; } // Tags, City nhỏ hơn
+                &:nth-child(9) { white-space: nowrap; } // Hành động
+            }
+        }
+        
+        // --- Responsive (Mobile) ---
+        @media (max-width: 992px) {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            min-width: 1000px;
+        }
+    }
+    
+    // --- Buttons trong bảng ---
+    button {
+        padding: 6px 10px;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-right: 5px;
+        font-size: 0.8rem;
+        
+        &.active {
+            background-color: $active-color;
+            color: #fff;
+            &:hover { background-color: darken($active-color, 8%); }
+        }
+        &.inactive {
+            background-color: $inactive-color;
+            color: $text-color;
+            &:hover { background-color: darken($inactive-color, 8%); }
+        }
+
+        // Action buttons
+        &:nth-of-type(1) { // Xem
+            background-color: $primary-color;
+            color: #fff;
+            &:hover { background-color: darken($primary-color, 8%); }
+        }
+        &:nth-of-type(2) { // Sửa
+            background-color: #3b82f6;
+            color: #fff;
+            &:hover { background-color: darken(#3b82f6, 8%); }
+        }
+        &:nth-of-type(3) { // Xóa
+            background-color: $danger-color;
+            color: #fff;
+            &:hover { background-color: darken($danger-color, 8%); }
+        }
+    }
+}

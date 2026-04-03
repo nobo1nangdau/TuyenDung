@@ -1,0 +1,257 @@
+// Biến màu sắc
+$primary-color: #0d99ff; // Xanh dương chủ đạo
+$secondary-bg: #f5f7fa; // Nền nhẹ
+$text-color: #1f2937;
+$light-text-color: #4b5563;
+$border-color: #e5e7eb;
+$success-color: #10b981; // Xanh lá (Đã đọc)
+$warning-color: #f59e0b; // Vàng (Chưa đọc)
+$salary-color: #ef4444; // Đỏ (Lương)
+
+.cv-detail {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+
+    &__main-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: $text-color;
+        margin-bottom: 1.5rem;
+        border-bottom: 3px solid $primary-color;
+        padding-bottom: 10px;
+    }
+    
+    // --- Header & Actions ---
+    &__header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px dashed $border-color;
+
+        @media (max-width: 600px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+    }
+    
+    &__status-tag {
+        font-weight: 700;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        
+        i {
+            margin-right: 8px;
+        }
+        
+        &.read {
+            background-color: lighten($success-color, 35%);
+            color: darken($success-color, 10%);
+        }
+        &.unread {
+            background-color: lighten($warning-color, 35%);
+            color: darken($warning-color, 10%);
+        }
+    }
+
+    &__action-buttons {
+        display: flex;
+        gap: 10px;
+        @media (max-width: 600px) {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+
+    &__btn {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        
+        @media (max-width: 600px) {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        &--view {
+            background-color: $primary-color;
+            color: #fff;
+            text-decoration: none;
+            &:hover {
+                background-color: darken($primary-color, 8%);
+            }
+        }
+        &--mark-read {
+            background-color: $success-color;
+            color: #fff;
+            &:hover {
+                background-color: darken($success-color, 8%);
+            }
+            &:disabled {
+                background-color: lighten($success-color, 15%);
+                cursor: not-allowed;
+            }
+        }
+        &--mark-unread {
+            background-color: $warning-color;
+            color: $text-color;
+            &:hover {
+                background-color: darken($warning-color, 8%);
+            }
+            &:disabled {
+                background-color: lighten($warning-color, 15%);
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    // --- Sections ---
+    &__section {
+        background-color: $secondary-bg;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        border-left: 5px solid $primary-color;
+        
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: $text-color;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            
+            i {
+                color: $primary-color;
+                margin-right: 10px;
+            }
+        }
+    }
+
+    &__list, &__link-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            padding: 8px 0;
+            border-bottom: 1px dotted $border-color;
+            font-size: 1rem;
+            color: $light-text-color;
+            
+            &:last-child {
+                border-bottom: none;
+            }
+
+            strong {
+                color: $text-color;
+                font-weight: 600;
+                margin-right: 5px;
+                min-width: 120px;
+                display: inline-block;
+            }
+        }
+    }
+
+    // --- Link List (Project) ---
+    &__link-list {
+        li {
+            display: flex;
+            align-items: center;
+            
+            i {
+                color: $primary-color;
+                margin-right: 10px;
+            }
+
+            a {
+                color: $primary-color;
+                text-decoration: none;
+                word-break: break-all;
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    // --- Description Boxes ---
+    &__description-box, &__job-description-box {
+        margin-top: 1rem;
+        padding-top: 10px;
+        border-top: 1px solid $border-color;
+        
+        strong {
+            display: block;
+            font-weight: 700;
+            color: $text-color;
+            margin-bottom: 0.5rem;
+            
+            i {
+                color: $primary-color;
+                margin-right: 5px;
+            }
+        }
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: $light-text-color;
+            white-space: pre-wrap; // Giữ định dạng xuống dòng của ứng viên
+        }
+    }
+
+    // --- Job Info Specifics ---
+    &__job-info {
+        border-left-color: $success-color;
+        
+        h2 i {
+            color: $success-color;
+        }
+
+        .job-name h3 {
+            font-size: 1.2rem;
+            color: $primary-color;
+            font-weight: 700;
+            padding: 5px 0;
+        }
+
+        .salary-tag {
+            font-weight: 700;
+            color: $salary-color;
+            background-color: lighten($salary-color, 35%);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        .tag-list {
+            display: inline;
+        }
+        
+        .job-tag {
+            display: inline-block;
+            background-color: lighten($primary-color, 40%);
+            color: darken($primary-color, 10%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+    }
+}
+
+.loading-state, .error-state {
+    text-align: center;
+    padding: 3rem 0;
+    font-size: 1.2rem;
+    color: $light-text-color;
+}

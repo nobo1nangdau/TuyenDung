@@ -1,0 +1,185 @@
+// Định nghĩa biến màu sắc
+$primary-color: #0d99ff; // Xanh dương
+$secondary-color: #f7f7f7; // Nền nhẹ
+$text-color: #1f2937; // Màu chữ tối hơn
+$highlight-text-color: #fff;
+$shadow-color: rgba(0, 0, 0, 0.05); // Đổ bóng cực nhẹ
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #fff; // Nền trắng tinh tế
+  border-bottom: 1px solid #e5e7eb; // Đường viền xám rất nhạt
+  box-shadow: 0 1px 3px $shadow-color; // Đổ bóng tinh tế hơn
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem; // Padding rộng hơn
+  }
+
+  &__logo {
+    cursor: pointer;
+  }
+
+  &__brand {
+    // Phong cách logo DevFind/TechJobs
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: $text-color; 
+
+    // Tạo điểm nhấn cho ký tự đầu tiên hoặc một phần logo
+    span:first-child { 
+        color: $primary-color;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; 
+  }
+
+  &__link {
+    font-size: 0.95rem;
+    color: $text-color;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0.25rem 0;
+
+    // Hiệu ứng gạch chân dưới tinh tế
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: $primary-color;
+        transition: width 0.3s ease;
+    }
+
+    &:hover {
+      color: $primary-color;
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  // Nút Nổi bật (Button thay vì Span)
+  &__btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &--employer {
+      background-color: $primary-color;
+      color: $highlight-text-color;
+      border: 1px solid $primary-color;
+
+      &:hover {
+        background-color: darken($primary-color, 8%);
+        box-shadow: 0 4px 12px rgba(13, 153, 255, 0.3);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__dropdown {
+    position: relative;
+    
+    // Đảm bảo link 'Tìm Việc' trông như các link khác
+    .header__link {
+        &::after {
+            background-color: $primary-color;
+        }
+    }
+  }
+
+  &__jobs-dropdown {
+    position: absolute;
+    top: calc(100% + 15px); // Khoảng cách lớn hơn một chút
+    left: 50%;
+    transform: translateX(-50%); // Căn giữa
+    min-width: 280px;
+    background-color: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); // Đổ bóng sâu hơn
+    border-radius: 10px;
+    padding: 0;
+    list-style: none;
+    z-index: 1001;
+    overflow: hidden; // Đảm bảo li không tràn ra ngoài border-radius
+    opacity: 0;
+    visibility: hidden;
+    animation: fadeIn 0.3s forwards;
+
+    li {
+      padding: 0.75rem 1.2rem;
+      font-size: 0.9rem;
+      color: $text-color;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      border-bottom: 1px solid #f3f4f6;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $primary-color;
+        color: $highlight-text-color;
+      }
+    }
+    
+    &-more {
+        text-align: center;
+        font-weight: 600;
+        color: $primary-color !important;
+        background-color: #f9f9f9;
+        
+        &:hover {
+            background-color: $primary-color;
+            color: $highlight-text-color !important;
+        }
+    }
+  }
+}
+
+// Keyframes cho hiệu ứng fade-in mượt mà
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        visibility: visible;
+        // Bỏ transform để không ảnh hưởng đến vị trí
+    }
+}
+
+
+// Media Query cho mobile/tablet (ví dụ)
+@media (max-width: 992px) {
+    .header {
+        &__nav {
+            // Tạm thời ẩn các link phụ trên màn hình nhỏ để ưu tiên logo và nút chính
+            gap: 1rem;
+        }
+        
+        &__link:not(.header__dropdown .header__link) {
+            display: none; // Ẩn các link Giới Thiệu, Công ty
+        }
+        
+        &__container {
+            padding: 0.8rem 1.5rem;
+        }
+    }
+}

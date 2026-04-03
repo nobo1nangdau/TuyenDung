@@ -1,0 +1,37 @@
+.layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  
+    // NÊN DÙNG var() để hỗ trợ dark/light
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  
+    transition: background-color 0.25s ease, color 0.25s ease;
+  
+    header, footer {
+      flex-shrink: 0;
+    }
+  }
+  
+  .layout__body {
+    flex-grow: 1;
+    width: 100%;
+    padding: 2rem 0;
+  
+    @media (max-width: 1300px) {
+      padding: 2rem 1.5rem;
+    }
+    @media (max-width: 600px) {
+      padding: 1rem;
+    }
+  
+    min-height: 400px; // NGĂN FOOTER BẬT LÊN KHI LOAD API/
+    animation: fadePage 0.15s ease-in;
+  }
+  
+  @keyframes fadePage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
